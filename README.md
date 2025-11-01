@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Accounting System Next.js Foundation
 
-## Getting Started
+This repository hosts the Next.js 14 rebuild of the Egyptian Construction Accounting System. It follows the enterprise migration plan to deliver server-rendered performance, centralized authentication, and a consistent Tailwind/shadcn design system.
 
-First, run the development server:
+## Prerequisites
+
+- Node.js 18.18+ or 20+
+- npm 10+
+- Supabase project credentials for the new environment
+
+## Environment Variables
+
+Copy `.env.example` to `.env.local` and fill in your Supabase credentials:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local
+# then edit .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Required keys:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+- `SUPABASE_SERVICE_ROLE_KEY`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Install Dependencies
 
-## Learn More
+```bash
+npm install
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Available Commands
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run dev         # Start local dev server
+npm run build       # Production build
+npm run start       # Run the compiled app
+npm run lint        # ESLint with Next.js rules
+npm run type-check  # TypeScript strict checks
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Run `npm run dev` and open http://localhost:3000 to verify the foundation is working.
 
-## Deploy on Vercel
+## Next Steps
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This branch (`feature/phase-1-foundation`) continues Phase 1 of the migration plan. Upcoming tasks include:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Configuring Supabase client middleware.
+2. Establishing shared UI primitives with Tailwind + shadcn.
+3. Preparing database migration scripts.
+
+Refer to `ENTERPRISE-PLAN-Complete-Execution-With-AI-Agents (1).md` for the full timeline and deliverables.
